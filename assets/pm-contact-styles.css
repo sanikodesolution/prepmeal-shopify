@@ -213,3 +213,10 @@ textarea.pc__input{min-height:9em;resize:vertical}
 
 /* Phone number spans the full form row in every new concept. */
 .pc-e .pc__field--phone,.pc-f .pc__field--phone,.pc-g .pc__field--phone,.pc-h .pc__field--phone,.pc-i .pc__field--phone,.pc-j .pc__field--phone,.pc-k .pc__field--phone,.pc-l .pc__field--phone,.pc-m .pc__field--phone,.pc-n .pc__field--phone{grid-column:1/-1}
+
+/* Let the nested contact lists use the entire card and facts-row width. */
+.pc-f .olive-cards{display:block}
+.pc-f .olive-cards ul{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pc-k .garden-reach{display:block}
+.pc-k .garden-reach ul{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc-e .harvest-facts ul{width:100%}
