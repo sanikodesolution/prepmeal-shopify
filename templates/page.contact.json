@@ -560,6 +560,7 @@
         "info_area",
         "info_deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -623,6 +624,7 @@
         "info_area",
         "info_deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -686,6 +688,7 @@
         "info_area",
         "info_deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -749,6 +752,7 @@
         "info_area",
         "info_deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -812,6 +816,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -875,6 +880,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -938,6 +944,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -1001,6 +1008,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -1064,6 +1072,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -1127,6 +1136,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -1190,6 +1200,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -1253,6 +1264,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -1316,6 +1328,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
@@ -1379,6 +1392,7 @@
         "area",
         "deadline"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Questions or comments? Tell us what you're craving.",
         "intro": "Ask about meal plans, custom orders or delivery. A real person from the kitchen will get back to you.",
