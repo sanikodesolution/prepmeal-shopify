@@ -229,3 +229,6 @@ textarea.pc__input{min-height:9em;resize:vertical}
 .pc-k .garden-intro .pc__card-title,
 .pc-l .bistro-note .pc__card-title,
 .pc-n .supper-copy .pc__card-title{color:#fff}
+
+/* Add breathing room between the Harvest left-panel copy and its CTA. */
+.pc-e .harvest-copy .pc__theme-cta{margin-top:24px}
