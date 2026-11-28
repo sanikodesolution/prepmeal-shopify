@@ -220,3 +220,12 @@ textarea.pc__input{min-height:9em;resize:vertical}
 .pc-k .garden-reach{display:block}
 .pc-k .garden-reach ul{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
 .pc-e .harvest-facts ul{width:100%}
+
+/* Cap all contact concept h2 headings at 40px and keep titles legible on dark panels. */
+.pc-a h2,.pc-b h2,.pc-c h2,.pc-d h2,.pc-e h2,.pc-f h2,.pc-g h2,.pc-h h2,.pc-i h2,.pc-j h2,.pc-k h2,.pc-l h2,.pc-m h2,.pc-n h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12}
+.pc-e .harvest-copy .pc__card-title,
+.pc-g .tomato-details .pc__card-title,
+.pc-i .midnight-panel .pc__card-title,
+.pc-k .garden-intro .pc__card-title,
+.pc-l .bistro-note .pc__card-title,
+.pc-n .supper-copy .pc__card-title{color:#fff}
