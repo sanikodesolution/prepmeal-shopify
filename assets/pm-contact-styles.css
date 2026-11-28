@@ -232,3 +232,6 @@ textarea.pc__input{min-height:9em;resize:vertical}
 
 /* Add breathing room between the Harvest left-panel copy and its CTA. */
 .pc-e .harvest-copy .pc__theme-cta{margin-top:24px}
+
+/* Increase space below the reply-time note in the Harvest contact form. */
+.pc-e .harvest-form .pc-e__formhead{margin-bottom:20px}
