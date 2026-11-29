@@ -1,0 +1,117 @@
+{{ 'ss-about-home.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="about-home ah7" style="--ah-accent: {{ s.accent }}; --ah-ink: {{ s.ink }}; --ah-bg: {{ s.background }}; --ah-pt: {{ s.padding_top }}px; --ah-pb: {{ s.padding_bottom }}px;"><div class="page-width about-home__wrap">
+<div class="ah7__layout"><div class="ah7__visual"><figure class="ah7PHOTO"><div class="about-home__photo">{%- if s.image != blank -%}{{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 48vw, 100vw', alt: s.image_alt | escape }}{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'about-home__placeholder' }}{%- endif -%}</div></figure><span class="ah7__overlay">CHEF-CRAFTED · MADE FRESH</span></div><div class="ah7__copy">{%- if s.eyebrow != blank -%}<p class="about-home__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}{%- if s.heading != blank -%}<h2 class="about-home__heading">{{ s.heading | escape }}</h2>{%- endif -%}{%- if s.body != blank -%}<div class="about-home__body">{{ s.body }}</div>{%- endif -%}<blockquote>{{ s.quote | escape }}<cite>{{ s.quote_by | escape }}</cite></blockquote>{% if s.button_label != blank %}{% render 'pm-button', label: s.button_label, link: s.button_link, style: 'brand' %}{% endif %}</div></div>
+</div></section>
+
+{% schema %}
+{
+  "name": "SS About #7 (Quote)",
+  "tag": "section",
+  "class": "about-home-quote",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE CHEF MATT STANDARD"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Food should feel good and fit your day"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text",
+      "default": "<p>Clean, chef-crafted meals with big, satisfying flavor. No shortcuts, no fillers—just thoughtful food for your goals.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "A Chef Matt meal prepared fresh"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "See what’s cooking"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#f5a623"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Ink",
+      "default": "#001128"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#f4f2ee"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "“Every plate should bring skill, flavor, and a little more ease to your week.”"
+    },
+    {
+      "type": "text",
+      "id": "quote_by",
+      "label": "Quote attribution",
+      "default": "Chef Matt"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "SS About #7 (Quote)",
+      "blocks": []
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

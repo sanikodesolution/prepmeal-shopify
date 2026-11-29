@@ -1,0 +1,155 @@
+{{ 'ss-about-home.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="about-home ah6" style="--ah-accent: {{ s.accent }}; --ah-ink: {{ s.ink }}; --ah-bg: {{ s.background }}; --ah-pt: {{ s.padding_top }}px; --ah-pb: {{ s.padding_bottom }}px;"><div class="page-width about-home__wrap">
+<header class="ah6__head">{%- if s.eyebrow != blank -%}<p class="about-home__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}{%- if s.heading != blank -%}<h2 class="about-home__heading">{{ s.heading | escape }}</h2>{%- endif -%}{%- if s.body != blank -%}<div class="about-home__body">{{ s.body }}</div>{%- endif -%}</header><div class="ah6__bento"><div class="ah6__image"><figure class="ah6PHOTO"><div class="about-home__photo">{%- if s.image != blank -%}{{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 48vw, 100vw', alt: s.image_alt | escape }}{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'about-home__placeholder' }}{%- endif -%}</div></figure></div><div class="ah6__side"><span class="ah6__mark">REAL FOOD. REAL CRAFT.</span><p>Rooted in classical technique. Inspired by kitchens around the world.</p>{% if s.button_label != blank %}{% render 'pm-button', label: s.button_label, link: s.button_link, style: 'brand' %}{% endif %}</div><div class="ah6__cards">{%- for block in section.blocks -%}<article {{ block.shopify_attributes }}><span>{{ block.settings.number | escape }}</span><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></article>{%- endfor -%}</div></div>
+</div></section>
+
+{% schema %}
+{
+  "name": "SS About #6 (Bento)",
+  "tag": "section",
+  "class": "about-home-bento",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR APPROACH"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A little more care in every meal"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text",
+      "default": "<p>Simple ingredients, skilled cooking, and meals ready when you need them.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "A fresh Chef Matt meal"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore the menu"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#f5a623"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Ink",
+      "default": "#262626"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cooked with care"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Thoughtful cooking from a chef with decades of experience."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SS About #6 (Bento)",
+      "blocks": [
+        {
+          "type": "promise",
+          "settings": {
+            "number": "01",
+            "title": "Chef-crafted",
+            "text": "Every meal reflects Chef Matt’s experience and care."
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "number": "02",
+            "title": "Honest ingredients",
+            "text": "A thoughtful approach to fresh, satisfying food."
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "number": "03",
+            "title": "Ready for real life",
+            "text": "Prepared meals that make the week easier."
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}
