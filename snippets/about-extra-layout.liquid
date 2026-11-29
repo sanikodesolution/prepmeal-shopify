@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+{{ 'about-extra-sections.css' | asset_url | stylesheet_tag }}
+<section class="about-extra about-extra--{{ variant }}" style="--ax-accent:{{ s.accent }};--ax-bg:{{ s.background }};" aria-labelledby="AboutExtra-{{ section.id }}">
+  <div class="about-extra__wrap">
+    {%- if variant == '03' or variant == '05' or variant == '07' or variant == '09' -%}<div class="about-extra__layout">{%- endif -%}
+    {%- if variant == '05' -%}<div class="about-extra__copy">{%- endif -%}
+    <div class="about-extra__intro">
+      {%- if s.eyebrow != blank -%}<p class="about-extra__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 id="AboutExtra-{{ section.id }}">{{ s.heading | escape | newline_to_br }}</h2>{%- endif -%}
+      {%- if s.intro != blank -%}<div>{{ s.intro }}</div>{%- endif -%}
+      {%- if variant == '12' and s.button_label != blank -%}<a class="about-extra__button" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
+    </div>
+    {%- if variant == '03' or variant == '07' or variant == '09' -%}
+      {%- if s.image != blank -%}<div class="about-extra__media">{{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1400', sizes: '(min-width: 750px) 45vw, 100vw', alt: s.image.alt | escape }}</div>{%- else -%}<div class="about-extra__media">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if variant == '05' -%}<div class="about-extra__grid" role="list">{%- endif -%}
+    {%- if variant == '01' or variant == '02' or variant == '04' or variant == '06' or variant == '08' or variant == '10' or variant == '11' or variant == '12' or variant == '03' or variant == '07' or variant == '09' -%}<div class="about-extra__grid" role="list">{%- endif -%}
+    {%- assign meta_items = s.testimonials -%}
+    {%- if variant == '11' and meta_items != blank and meta_items.size > 0 -%}
+      {%- for item in meta_items -%}
+        {%- assign guest_name = item.customer_name.value | default: item.customer_name -%}
+        {%- assign guest_review = item.review.value | default: item.review -%}
+        {%- assign guest_plan = item.plan_name.value | default: item.plan_name -%}
+        <article class="about-extra__card" role="listitem"><h3>{{ guest_name | default: guest_plan | escape }}</h3>{%- if guest_review != blank -%}<p>{{ guest_review | escape | newline_to_br }}</p>{%- endif -%}{%- if guest_plan != blank and guest_plan != guest_name -%}<span class="about-extra__value">{{ guest_plan | escape }}</span>{%- endif -%}</article>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        <article class="about-extra__card" role="listitem" {{ block.shopify_attributes }}>
+          {%- if block.settings.value != blank -%}<span class="about-extra__value">{{ block.settings.value | escape }}</span>{%- endif -%}
+          {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape | newline_to_br }}</p>{%- endif -%}
+        </article>
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if variant == '05' or variant == '01' or variant == '02' or variant == '04' or variant == '06' or variant == '08' or variant == '10' or variant == '11' or variant == '12' or variant == '03' or variant == '07' or variant == '09' -%}</div>{%- endif -%}
+    {%- if variant == '05' -%}</div>{%- endif -%}
+    {%- if variant == '05' -%}
+      {%- if s.image != blank -%}<div class="about-extra__media">{{ s.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 750px) 45vw, 100vw', alt: s.image.alt | escape }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if variant != '12' and s.button_label != blank -%}<a class="about-extra__button" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
+  </div>
+</section>
