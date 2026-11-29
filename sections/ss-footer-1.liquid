@@ -1,0 +1,326 @@
+{% render 'ss-footer-layout', section: section, variant: 'market' %}
+{% schema %}
+{
+  "name": "SS Footer #1 Market",
+  "tag": "div",
+  "class": "section ss-footer-section",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 60,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Logo width",
+      "default": 110
+    },
+    {
+      "type": "richtext",
+      "id": "about",
+      "label": "About text",
+      "default": "<p>Healthy, flavour-forward meal prep made with clean ingredients \u2014 prepared with care by Chef Matthew.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social icons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "watermark",
+      "label": "Eyebrow / ticker text",
+      "default": "Chef Matt's"
+    },
+    {
+      "type": "header",
+      "content": "Call to action"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "CTA heading",
+      "default": "Ready to eat better this week?"
+    },
+    {
+      "type": "richtext",
+      "id": "cta_text",
+      "label": "CTA text",
+      "default": "<p>Chef-made meals prepared fresh and delivered across Milwaukee.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_button_label",
+      "label": "Button label",
+      "default": "View meal plans"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "cta_phone",
+      "label": "Phone button",
+      "default": "+1 (920)-355-1137"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Get the weekly menu"
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "<p>New dishes and subscriber-only offers in your inbox.</p>"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Button label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_note",
+      "label": "Note",
+      "default": "No spam. Unsubscribe anytime."
+    },
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Show policy links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_back_to_top",
+      "label": "Show back to top",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#0b1a30"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#f5a623"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Ink",
+      "default": "#111111"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Custom links",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Explore"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Link label 1",
+          "default": "Meal plans"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "Link URL 1"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Link label 2",
+          "default": "About Chef"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "Link URL 2"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Link label 3",
+          "default": "FAQs"
+        },
+        {
+          "type": "url",
+          "id": "link_3",
+          "label": "Link URL 3"
+        },
+        {
+          "type": "text",
+          "id": "label_4",
+          "label": "Link label 4",
+          "default": "Contact"
+        },
+        {
+          "type": "url",
+          "id": "link_4",
+          "label": "Link URL 4"
+        },
+        {
+          "type": "text",
+          "id": "label_5",
+          "label": "Link label 5"
+        },
+        {
+          "type": "url",
+          "id": "link_5",
+          "label": "Link URL 5"
+        },
+        {
+          "type": "text",
+          "id": "label_6",
+          "label": "Link label 6"
+        },
+        {
+          "type": "url",
+          "id": "link_6",
+          "label": "Link URL 6"
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Menu"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact info",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Get in touch"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone",
+          "default": "+1 (920)-355-1137"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email"
+        },
+        {
+          "type": "textarea",
+          "id": "area",
+          "label": "Delivery area",
+          "default": "We deliver across Milwaukee"
+        },
+        {
+          "type": "textarea",
+          "id": "hours",
+          "label": "Hours / note",
+          "default": "Order by Thursday for next week's delivery"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SS Footer #1 Market",
+      "blocks": [
+        {
+          "type": "links",
+          "settings": {
+            "heading": "Explore",
+            "label_1": "Meal plans",
+            "label_2": "About Chef",
+            "label_3": "FAQs",
+            "label_4": "Contact"
+          }
+        },
+        {
+          "type": "contact",
+          "settings": {
+            "heading": "Get in touch",
+            "phone": "+1 (920)-355-1137",
+            "area": "We deliver across Milwaukee",
+            "hours": "Order by Thursday for next week's delivery"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

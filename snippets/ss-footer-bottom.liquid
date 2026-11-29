@@ -1,0 +1,33 @@
+{%- assign s = section.settings -%}
+<div class="ssf__bottom">
+  <p class="ssf__copy">
+    &copy; {{ 'now' | date: '%Y' }}
+    {{ shop.name | link_to: routes.root_url }}.
+    {%- if s.copyright_text != blank %} {{ s.copyright_text | escape }}{%- endif -%}
+  </p>
+
+  {%- if s.show_policies and has_policies -%}
+    <ul class="ssf__policies" role="list">
+      {%- for policy in shop.policies -%}
+        {%- if policy != blank -%}
+          <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <div class="ssf__bottom-end">
+    {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
+      <ul class="ssf__payments" role="list">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'ssf__pay' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if s.show_back_to_top -%}
+      <a href="#MainContent" class="ssf__top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    {%- endif -%}
+  </div>
+</div>

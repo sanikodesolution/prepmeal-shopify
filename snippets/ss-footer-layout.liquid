@@ -1,0 +1,418 @@
+{%- comment -%}
+  Shared markup for SS Footer #1–#4.
+  Accepts: section, variant (market|split|bento|stage)
+{%- endcomment -%}
+{{ 'ss-footer-styles.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign logo = s.logo | default: settings.logo
+  assign social_keys = 'facebook,instagram,youtube,tiktok,twitter,pinterest,snapchat,tumblr,vimeo' | split: ','
+  assign social_count = 0
+  for key in social_keys
+    assign setting_key = 'social_' | append: key | append: '_link'
+    if settings[setting_key] != blank
+      assign social_count = social_count | plus: 1
+    endif
+  endfor
+  assign has_policies = false
+  for policy in shop.policies
+    if policy != blank
+      assign has_policies = true
+      break
+    endif
+  endfor
+  assign phone_digits = s.cta_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+  assign logo_sizes = s.logo_width | append: 'px'
+-%}
+
+<footer
+  class="ssf ssf--{{ variant }} section-{{ section.id }}"
+  style="--ssf-bg: {{ s.background }}; --ssf-accent: {{ s.accent }}; --ssf-ink: {{ s.ink }}; --ssf-logo: {{ s.logo_width }}px;"
+>
+  <div class="ssf__wrap">
+    {%- case variant -%}
+
+      {%- when 'market' -%}
+        {%- if s.cta_heading != blank or s.cta_button_label != blank -%}
+          <div class="ssf__cta">
+            <div>
+              {%- if s.cta_heading != blank -%}<h2 class="ssf__cta-title">{{ s.cta_heading | escape }}</h2>{%- endif -%}
+              {%- if s.cta_text != blank -%}<div class="ssf__cta-text">{{ s.cta_text }}</div>{%- endif -%}
+            </div>
+            <div class="ssf__actions">
+              {%- if s.cta_button_label != blank -%}
+                <a class="ssf__btn" href="{{ s.cta_button_link | default: routes.all_products_collection_url }}">{{ s.cta_button_label | escape }}</a>
+              {%- endif -%}
+              {%- if s.cta_phone != blank -%}
+                <a class="ssf__btn ssf__btn--ghost" href="tel:{{ phone_digits }}">{{ s.cta_phone | escape }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="ssf__grid">
+          <div class="ssf__brand">
+            <a href="{{ routes.root_url }}" class="ssf__logo">
+              {%- if logo != blank -%}
+                {{ logo | image_url: width: 520 | image_tag: widths: '160, 260, 390, 520', sizes: logo_sizes, alt: shop.name, loading: 'lazy' }}
+              {%- else -%}
+                <span class="ssf__wordmark">{{ shop.name }}</span>
+              {%- endif -%}
+            </a>
+            {%- if s.about != blank -%}<div class="ssf__about">{{ s.about }}</div>{%- endif -%}
+            {%- if s.show_social and social_count > 0 -%}
+              <ul class="ssf__social" role="list">
+                {%- for key in social_keys -%}
+                  {%- assign setting_key = 'social_' | append: key | append: '_link' -%}
+                  {%- if settings[setting_key] != blank -%}
+                    {%- assign icon_file = 'icon-' | append: key | append: '.svg' -%}
+                    <li><a href="{{ settings[setting_key] }}" target="_blank" rel="noopener" aria-label="{{ key | capitalize }}">{{ icon_file | inline_asset_content }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+
+          {%- for block in section.blocks -%}
+            <div class="ssf__col" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h5 class="ssf__heading">{{ block.settings.heading | escape }}</h5>{%- endif -%}
+              {%- case block.type -%}
+                {%- when 'links' -%}
+                  <ul class="ssf__links" role="list">
+                    {%- for i in (1..6) -%}
+                      {%- assign label_key = 'label_' | append: i -%}
+                      {%- assign url_key = 'link_' | append: i -%}
+                      {%- if block.settings[label_key] != blank -%}
+                        <li><a class="ssf__link" href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] | escape }}</a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- when 'menu' -%}
+                  {%- assign menu = linklists[block.settings.menu] -%}
+                  {%- if menu.links.size > 0 -%}
+                    <ul class="ssf__links" role="list">
+                      {%- for link in menu.links -%}
+                        <li><a class="ssf__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                {%- when 'contact' -%}
+                  <ul class="ssf__contact" role="list">
+                    {%- if block.settings.phone != blank -%}
+                      {%- assign bp = block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' -%}
+                      <li><span class="ssf__contact-label">Phone</span><a class="ssf__link" href="tel:{{ bp }}">{{ block.settings.phone | escape }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.email != blank -%}
+                      <li><span class="ssf__contact-label">Email</span><a class="ssf__link" href="mailto:{{ block.settings.email | escape }}">{{ block.settings.email | escape }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.area != blank -%}<li><span class="ssf__contact-label">Area</span><span>{{ block.settings.area | escape | newline_to_br }}</span></li>{%- endif -%}
+                    {%- if block.settings.hours != blank -%}<li><span class="ssf__contact-label">Hours</span><span>{{ block.settings.hours | escape | newline_to_br }}</span></li>{%- endif -%}
+                  </ul>
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+
+          {%- if s.show_newsletter -%}
+            <div class="ssf__col">
+              {%- if s.newsletter_heading != blank -%}<h5 class="ssf__heading">{{ s.newsletter_heading | escape }}</h5>{%- endif -%}
+              {%- if s.newsletter_text != blank -%}<div class="ssf__news-text">{{ s.newsletter_text }}</div>{%- endif -%}
+              {%- form 'customer', id: 'SsFooterNews-market-{{ section.id }}', class: 'ssf__form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="ssf__field">
+                  <input class="ssf__input" type="email" name="contact[email]" value="{{ form.email }}" aria-label="{{ 'newsletter.label' | t }}" placeholder="{{ 'newsletter.label' | t }}" required>
+                  <button class="ssf__btn ssf__btn--accent" type="submit" name="commit">{{ s.newsletter_button | default: 'Subscribe' | escape }}</button>
+                </div>
+                {%- if form.errors -%}<p class="ssf__msg ssf__msg--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+                {%- if form.posted_successfully? -%}<p class="ssf__msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+              {%- endform -%}
+              {%- if s.newsletter_note != blank -%}<p class="ssf__note">{{ s.newsletter_note | escape }}</p>{%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if s.watermark != blank -%}
+          <p class="ssf__ticker" aria-hidden="true"><span>{{ s.watermark | escape }} · Fresh weekly · Chef made · {{ s.watermark | escape }} · Fresh weekly · Chef made · </span></p>
+        {%- endif -%}
+
+      {%- when 'split' -%}
+        <div class="ssf__brand-panel">
+          <div>
+            <a href="{{ routes.root_url }}" class="ssf__logo">
+              {%- if logo != blank -%}
+                {{ logo | image_url: width: 520 | image_tag: widths: '160, 260, 390, 520', sizes: logo_sizes, alt: shop.name, loading: 'lazy' }}
+              {%- else -%}
+                <span class="ssf__wordmark">{{ shop.name }}</span>
+              {%- endif -%}
+            </a>
+            {%- if s.about != blank -%}<div class="ssf__about" style="margin-top:18px">{{ s.about }}</div>{%- endif -%}
+          </div>
+          {%- if s.show_social and social_count > 0 -%}
+            <ul class="ssf__social" role="list">
+              {%- for key in social_keys -%}
+                {%- assign setting_key = 'social_' | append: key | append: '_link' -%}
+                {%- if settings[setting_key] != blank -%}
+                  {%- assign icon_file = 'icon-' | append: key | append: '.svg' -%}
+                  <li><a href="{{ settings[setting_key] }}" target="_blank" rel="noopener" aria-label="{{ key | capitalize }}">{{ icon_file | inline_asset_content }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        <div class="ssf__main">
+          {%- if s.cta_heading != blank or s.cta_button_label != blank -%}
+            <div class="ssf__cta-inline">
+              {%- if s.cta_heading != blank -%}<h2 class="ssf__cta-title">{{ s.cta_heading | escape }}</h2>{%- endif -%}
+              {%- if s.cta_text != blank -%}<div class="ssf__cta-text">{{ s.cta_text }}</div>{%- endif -%}
+              <div class="ssf__actions">
+                {%- if s.cta_button_label != blank -%}
+                  <a class="ssf__btn ssf__btn--accent" href="{{ s.cta_button_link | default: routes.all_products_collection_url }}">{{ s.cta_button_label | escape }}</a>
+                {%- endif -%}
+                {%- if s.cta_phone != blank -%}
+                  <a class="ssf__btn ssf__btn--ghost" href="tel:{{ phone_digits }}" style="color:#fff;border-color:rgba(255,255,255,.35)">{{ s.cta_phone | escape }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="ssf__cols">
+            {%- for block in section.blocks -%}
+              <div {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}<h5 class="ssf__heading">{{ block.settings.heading | escape }}</h5>{%- endif -%}
+                {%- case block.type -%}
+                  {%- when 'links' -%}
+                    <ul class="ssf__links" role="list">
+                      {%- for i in (1..6) -%}
+                        {%- assign label_key = 'label_' | append: i -%}
+                        {%- assign url_key = 'link_' | append: i -%}
+                        {%- if block.settings[label_key] != blank -%}
+                          <li><a class="ssf__link" href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] | escape }}</a></li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  {%- when 'menu' -%}
+                    {%- assign menu = linklists[block.settings.menu] -%}
+                    {%- if menu.links.size > 0 -%}
+                      <ul class="ssf__links" role="list">
+                        {%- for link in menu.links -%}
+                          <li><a class="ssf__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  {%- when 'contact' -%}
+                    <ul class="ssf__contact" role="list">
+                      {%- if block.settings.phone != blank -%}
+                        {%- assign bp = block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' -%}
+                        <li><span class="ssf__contact-label">Phone</span><a class="ssf__link" href="tel:{{ bp }}">{{ block.settings.phone | escape }}</a></li>
+                      {%- endif -%}
+                      {%- if block.settings.email != blank -%}<li><span class="ssf__contact-label">Email</span><a class="ssf__link" href="mailto:{{ block.settings.email | escape }}">{{ block.settings.email | escape }}</a></li>{%- endif -%}
+                      {%- if block.settings.area != blank -%}<li><span class="ssf__contact-label">Area</span><span>{{ block.settings.area | escape | newline_to_br }}</span></li>{%- endif -%}
+                      {%- if block.settings.hours != blank -%}<li><span class="ssf__contact-label">Hours</span><span>{{ block.settings.hours | escape | newline_to_br }}</span></li>{%- endif -%}
+                    </ul>
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+
+            {%- if s.show_newsletter -%}
+              <div>
+                {%- if s.newsletter_heading != blank -%}<h5 class="ssf__heading">{{ s.newsletter_heading | escape }}</h5>{%- endif -%}
+                {%- if s.newsletter_text != blank -%}<div class="ssf__news-text">{{ s.newsletter_text }}</div>{%- endif -%}
+                {%- form 'customer', id: 'SsFooterNews-split-{{ section.id }}', class: 'ssf__form' -%}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="ssf__field">
+                    <input class="ssf__input" type="email" name="contact[email]" value="{{ form.email }}" aria-label="{{ 'newsletter.label' | t }}" placeholder="{{ 'newsletter.label' | t }}" required>
+                    <button class="ssf__btn ssf__btn--accent" type="submit" name="commit">{{ s.newsletter_button | default: 'Subscribe' | escape }}</button>
+                  </div>
+                  {%- if form.errors -%}<p class="ssf__msg ssf__msg--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+                  {%- if form.posted_successfully? -%}<p class="ssf__msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+                {%- endform -%}
+              </div>
+            {%- endif -%}
+          </div>
+
+          {% render 'ss-footer-bottom', section: section, has_policies: has_policies %}
+        </div>
+
+      {%- when 'bento' -%}
+        <div class="ssf__board">
+          <div class="ssf__card ssf__card--cta">
+            {%- if s.cta_heading != blank -%}<h2 class="ssf__cta-title">{{ s.cta_heading | escape }}</h2>{%- endif -%}
+            {%- if s.cta_text != blank -%}<div class="ssf__cta-text" style="margin-bottom:16px">{{ s.cta_text }}</div>{%- endif -%}
+            <div class="ssf__actions">
+              {%- if s.cta_button_label != blank -%}
+                <a class="ssf__btn" href="{{ s.cta_button_link | default: routes.all_products_collection_url }}">{{ s.cta_button_label | escape }}</a>
+              {%- endif -%}
+              {%- if s.cta_phone != blank -%}
+                <a class="ssf__btn ssf__btn--ghost" href="tel:{{ phone_digits }}">{{ s.cta_phone | escape }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- if s.show_newsletter -%}
+            <div class="ssf__card ssf__card--news">
+              {%- if s.newsletter_heading != blank -%}<h5 class="ssf__heading">{{ s.newsletter_heading | escape }}</h5>{%- endif -%}
+              {%- if s.newsletter_text != blank -%}<div class="ssf__news-text" style="margin-bottom:12px">{{ s.newsletter_text }}</div>{%- endif -%}
+              {%- form 'customer', id: 'SsFooterNews-bento-{{ section.id }}', class: 'ssf__form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="ssf__field">
+                  <input class="ssf__input" type="email" name="contact[email]" value="{{ form.email }}" aria-label="{{ 'newsletter.label' | t }}" placeholder="{{ 'newsletter.label' | t }}" required>
+                  <button class="ssf__btn ssf__btn--accent" type="submit" name="commit">{{ s.newsletter_button | default: 'Subscribe' | escape }}</button>
+                </div>
+                {%- if form.errors -%}<p class="ssf__msg ssf__msg--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+                {%- if form.posted_successfully? -%}<p class="ssf__msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+              {%- endform -%}
+            </div>
+          {%- endif -%}
+
+          <div class="ssf__card ssf__card--brand">
+            <a href="{{ routes.root_url }}" class="ssf__logo">
+              {%- if logo != blank -%}
+                {{ logo | image_url: width: 520 | image_tag: widths: '160, 260, 390, 520', sizes: logo_sizes, alt: shop.name, loading: 'lazy' }}
+              {%- else -%}
+                <span class="ssf__wordmark">{{ shop.name }}</span>
+              {%- endif -%}
+            </a>
+            {%- if s.about != blank -%}<div class="ssf__about" style="margin-top:14px">{{ s.about }}</div>{%- endif -%}
+            {%- if s.show_social and social_count > 0 -%}
+              <ul class="ssf__social" role="list" style="margin-top:16px">
+                {%- for key in social_keys -%}
+                  {%- assign setting_key = 'social_' | append: key | append: '_link' -%}
+                  {%- if settings[setting_key] != blank -%}
+                    {%- assign icon_file = 'icon-' | append: key | append: '.svg' -%}
+                    <li><a href="{{ settings[setting_key] }}" target="_blank" rel="noopener" aria-label="{{ key | capitalize }}">{{ icon_file | inline_asset_content }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'links' or block.type == 'menu' -%}
+              <div class="ssf__card ssf__card--links" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}<h5 class="ssf__heading">{{ block.settings.heading | escape }}</h5>{%- endif -%}
+                {%- if block.type == 'menu' -%}
+                  {%- assign menu = linklists[block.settings.menu] -%}
+                  <ul class="ssf__links" role="list">
+                    {%- for link in menu.links -%}<li><a class="ssf__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+                  </ul>
+                {%- else -%}
+                  <ul class="ssf__links" role="list">
+                    {%- for i in (1..6) -%}
+                      {%- assign label_key = 'label_' | append: i -%}
+                      {%- assign url_key = 'link_' | append: i -%}
+                      {%- if block.settings[label_key] != blank -%}
+                        <li><a class="ssf__link" href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] | escape }}</a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+            {%- elsif block.type == 'contact' -%}
+              <div class="ssf__card ssf__card--contact" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}<h5 class="ssf__heading">{{ block.settings.heading | escape }}</h5>{%- endif -%}
+                <ul class="ssf__contact" role="list">
+                  {%- if block.settings.phone != blank -%}
+                    {%- assign bp = block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' -%}
+                    <li><span class="ssf__contact-label">Phone</span><a class="ssf__link" href="tel:{{ bp }}">{{ block.settings.phone | escape }}</a></li>
+                  {%- endif -%}
+                  {%- if block.settings.email != blank -%}<li><span class="ssf__contact-label">Email</span><a class="ssf__link" href="mailto:{{ block.settings.email | escape }}">{{ block.settings.email | escape }}</a></li>{%- endif -%}
+                  {%- if block.settings.area != blank -%}<li><span class="ssf__contact-label">Area</span><span>{{ block.settings.area | escape | newline_to_br }}</span></li>{%- endif -%}
+                  {%- if block.settings.hours != blank -%}<li><span class="ssf__contact-label">Hours</span><span>{{ block.settings.hours | escape | newline_to_br }}</span></li>{%- endif -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+      {%- when 'stage' -%}
+        <div class="ssf__hero">
+          {%- if s.watermark != blank -%}<p class="ssf__tag"><span class="ssf__tag-dot" aria-hidden="true"></span>{{ s.watermark | escape }}</p>{%- endif -%}
+          <a href="{{ routes.root_url }}" class="ssf__logo">
+            {%- if logo != blank -%}
+              {{ logo | image_url: width: 520 | image_tag: widths: '160, 260, 390, 520', sizes: logo_sizes, alt: shop.name, loading: 'lazy' }}
+            {%- else -%}
+              <span class="ssf__wordmark">{{ shop.name }}</span>
+            {%- endif -%}
+          </a>
+          {%- if s.cta_heading != blank -%}<h2 class="ssf__cta-title">{{ s.cta_heading | escape }}</h2>{%- endif -%}
+          {%- if s.about != blank -%}<div class="ssf__about">{{ s.about }}</div>{%- elsif s.cta_text != blank -%}<div class="ssf__cta-text">{{ s.cta_text }}</div>{%- endif -%}
+          <div class="ssf__actions">
+            {%- if s.cta_button_label != blank -%}
+              <a class="ssf__btn ssf__btn--accent" href="{{ s.cta_button_link | default: routes.all_products_collection_url }}">{{ s.cta_button_label | escape }}</a>
+            {%- endif -%}
+            {%- if s.cta_phone != blank -%}
+              <a class="ssf__btn ssf__btn--ghost" href="tel:{{ phone_digits }}" style="color:#fff;border-color:rgba(255,255,255,.35)">{{ s.cta_phone | escape }}</a>
+            {%- endif -%}
+          </div>
+          {%- if s.show_social and social_count > 0 -%}
+            <ul class="ssf__social" role="list">
+              {%- for key in social_keys -%}
+                {%- assign setting_key = 'social_' | append: key | append: '_link' -%}
+                {%- if settings[setting_key] != blank -%}
+                  {%- assign icon_file = 'icon-' | append: key | append: '.svg' -%}
+                  <li><a href="{{ settings[setting_key] }}" target="_blank" rel="noopener" aria-label="{{ key | capitalize }}">{{ icon_file | inline_asset_content }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        <div class="ssf__cols">
+          {%- for block in section.blocks -%}
+            <div {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h5 class="ssf__heading">{{ block.settings.heading | escape }}</h5>{%- endif -%}
+              {%- case block.type -%}
+                {%- when 'links' -%}
+                  <ul class="ssf__links" role="list">
+                    {%- for i in (1..6) -%}
+                      {%- assign label_key = 'label_' | append: i -%}
+                      {%- assign url_key = 'link_' | append: i -%}
+                      {%- if block.settings[label_key] != blank -%}
+                        <li><a class="ssf__link" href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] | escape }}</a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- when 'menu' -%}
+                  {%- assign menu = linklists[block.settings.menu] -%}
+                  {%- if menu.links.size > 0 -%}
+                    <ul class="ssf__links" role="list">
+                      {%- for link in menu.links -%}<li><a class="ssf__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                {%- when 'contact' -%}
+                  <ul class="ssf__contact" role="list">
+                    {%- if block.settings.phone != blank -%}
+                      {%- assign bp = block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' -%}
+                      <li><span class="ssf__contact-label">Phone</span><a class="ssf__link" href="tel:{{ bp }}">{{ block.settings.phone | escape }}</a></li>
+                    {%- endif -%}
+                    {%- if block.settings.email != blank -%}<li><span class="ssf__contact-label">Email</span><a class="ssf__link" href="mailto:{{ block.settings.email | escape }}">{{ block.settings.email | escape }}</a></li>{%- endif -%}
+                    {%- if block.settings.area != blank -%}<li><span class="ssf__contact-label">Area</span><span>{{ block.settings.area | escape | newline_to_br }}</span></li>{%- endif -%}
+                    {%- if block.settings.hours != blank -%}<li><span class="ssf__contact-label">Hours</span><span>{{ block.settings.hours | escape | newline_to_br }}</span></li>{%- endif -%}
+                  </ul>
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if s.show_newsletter -%}
+          <div class="ssf__news">
+            {%- if s.newsletter_heading != blank -%}<h5 class="ssf__heading">{{ s.newsletter_heading | escape }}</h5>{%- endif -%}
+            {%- if s.newsletter_text != blank -%}<div class="ssf__news-text" style="margin:0 auto 12px">{{ s.newsletter_text }}</div>{%- endif -%}
+            {%- form 'customer', id: 'SsFooterNews-stage-{{ section.id }}', class: 'ssf__form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="ssf__field">
+                <input class="ssf__input" type="email" name="contact[email]" value="{{ form.email }}" aria-label="{{ 'newsletter.label' | t }}" placeholder="{{ 'newsletter.label' | t }}" required>
+                <button class="ssf__btn ssf__btn--accent" type="submit" name="commit">{{ s.newsletter_button | default: 'Subscribe' | escape }}</button>
+              </div>
+              {%- if form.errors -%}<p class="ssf__msg ssf__msg--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+              {%- if form.posted_successfully? -%}<p class="ssf__msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+    {%- endcase -%}
+
+    {%- unless variant == 'split' -%}
+      {% render 'ss-footer-bottom', section: section, has_policies: has_policies %}
+    {%- endunless -%}
+  </div>
+</footer>
