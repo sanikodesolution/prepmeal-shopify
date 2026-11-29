@@ -158,7 +158,9 @@
   line-height: 1.1;
 }
 
-.ssf__btn {
+.ssf__btn,
+a.ssf__btn,
+button.ssf__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -174,30 +176,53 @@
   transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
 }
 
-.ssf__btn:hover {
+.ssf__btn:hover,
+.ssf__btn:focus-visible,
+a.ssf__btn:hover,
+a.ssf__btn:focus-visible,
+button.ssf__btn:hover,
+button.ssf__btn:focus-visible {
   transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0 var(--ssf-ink);
   color: #fff;
 }
 
-.ssf__btn--ghost {
+.ssf__btn--ghost,
+a.ssf__btn--ghost,
+button.ssf__btn--ghost {
   background: transparent;
   color: var(--ssf-ink);
 }
 
-.ssf__btn--ghost:hover {
+.ssf__btn--ghost:hover,
+a.ssf__btn--ghost:hover,
+button.ssf__btn--ghost:hover {
   background: var(--ssf-ink);
   color: #fff;
 }
 
-.ssf__btn--accent {
+.ssf__btn--accent,
+a.ssf__btn--accent,
+button.ssf__btn--accent {
   background: var(--ssf-accent);
   border-color: var(--ssf-ink);
   color: var(--ssf-ink);
 }
 
-.ssf__btn--accent:hover {
+.ssf__btn--accent:hover,
+a.ssf__btn--accent:hover,
+button.ssf__btn--accent:hover {
   color: var(--ssf-ink);
+}
+
+/* Solid ink buttons always keep light label (beats .ssf a inherit) */
+.ssf a.ssf__btn:not(.ssf__btn--ghost):not(.ssf__btn--accent),
+.ssf a.ssf__btn:not(.ssf__btn--ghost):not(.ssf__btn--accent):hover,
+.ssf a.ssf__btn:not(.ssf__btn--ghost):not(.ssf__btn--accent):visited,
+.ssf--market a.ssf__btn:not(.ssf__btn--ghost):not(.ssf__btn--accent),
+.ssf--bento a.ssf__btn:not(.ssf__btn--ghost):not(.ssf__btn--accent),
+.ssf--split a.ssf__btn:not(.ssf__btn--ghost):not(.ssf__btn--accent) {
+  color: #fff;
 }
 
 .ssf__form {
