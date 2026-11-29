@@ -22,6 +22,18 @@
 {%- capture da_zone_style -%}
   {%- render 'pm-block-type-style', settings: s, prefix: 'zone_' -%}
 {%- endcapture -%}
+{%- liquid
+  if s.lookup_success != blank
+    assign da_msg_yes = s.lookup_success
+  else
+    assign da_msg_yes = 'Yes, we deliver to {place}.'
+  endif
+  if s.lookup_outside != blank
+    assign da_msg_no = s.lookup_outside
+  else
+    assign da_msg_no = '{place} is outside our regular delivery area.'
+  endif
+-%}
 
 <section
   class="da da--design-{{ design | default: 'classic' }}"
@@ -34,8 +46,8 @@
   data-da-radius="{{ s.zone_radius_miles | default: 20 }}"
   data-da-country="{{ s.lookup_country | default: 'US' | escape }}"
   data-da-region="{{ s.lookup_region | default: 'Wisconsin' | escape }}"
-  data-da-msg-yes="{{ s.lookup_success | default: 'Yes, we deliver to {place}.' | escape }}"
-  data-da-msg-no="{{ s.lookup_outside | default: '{place} is outside our regular delivery area.' | escape }}"
+  data-da-msg-yes="{{ da_msg_yes | escape }}"
+  data-da-msg-no="{{ da_msg_no | escape }}"
   data-da-msg-fail="{{ s.lookup_not_found | default: 'We could not find that address. Try a city we deliver to.' | escape }}"
   data-da-msg-detail="{{ s.lookup_delivered_detail | default: 'Your meals can be delivered to this area.' | escape }}"
   data-da-msg-checking="{{ s.lookup_checking | default: 'Checking your address...' | escape }}"
