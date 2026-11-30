@@ -1218,6 +1218,19 @@ button.ssf__btn--accent:hover {
   margin-bottom: 14px;
 }
 
+.ssf--lantern .ssf__news-text {
+  margin: 0 0 20px;
+}
+
+.ssf--lantern .ssf__news-text p:last-child {
+  margin-bottom: 0;
+}
+
+.ssf--lantern .ssf__news-text + .ssf__form,
+.ssf--lantern .ssf__heading + .ssf__form {
+  margin-top: 20px;
+}
+
 .ssf--lantern .ssf__lantern-panels .ssf__col,
 .ssf--lantern .ssf__lantern-news .ssf__news {
   padding: 20px;
