@@ -1001,6 +1001,19 @@ button.ssf__btn--accent:hover {
   align-content: start;
 }
 
+.ssf--ribbon .ssf__news-text {
+  margin: 0 0 20px;
+}
+
+.ssf--ribbon .ssf__news-text p:last-child {
+  margin-bottom: 0;
+}
+
+.ssf--ribbon .ssf__news-text + .ssf__form,
+.ssf--ribbon .ssf__heading + .ssf__form {
+  margin-top: 20px;
+}
+
 @media (max-width: 989px) {
   .ssf--ribbon .ssf__ribbon-grid {
     grid-template-columns: 1fr 1fr;
