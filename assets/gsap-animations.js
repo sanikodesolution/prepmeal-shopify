@@ -50,6 +50,21 @@
     }
   }
 
+  // Footer back-to-top: native #hash scroll fails while ScrollSmoother owns the page.
+  document.addEventListener('click', (event) => {
+    const topLink = event.target.closest('a.ssf__top, a.cm-footer__top');
+    if (!topLink) return;
+    event.preventDefault();
+    const smoother = window.ScrollSmoother && ScrollSmoother.get && ScrollSmoother.get();
+    if (smoother) {
+      smoother.scrollTo(0, true);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const main = document.getElementById('MainContent');
+    if (main) main.focus({ preventScroll: true });
+  });
+
   const hasSplitText = typeof window.SplitText !== 'undefined';
   if (hasSplitText) gsap.registerPlugin(SplitText);
 
