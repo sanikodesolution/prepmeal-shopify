@@ -357,9 +357,9 @@
           {%- endif -%}
         </div>
 
-        <div class="ssf__cols">
+        <div class="ssf__cols{% if s.show_newsletter %} ssf__cols--with-news{% endif %}">
           {%- for block in section.blocks -%}
-            <div {{ block.shopify_attributes }}>
+            <div class="ssf__col" {{ block.shopify_attributes }}>
               {%- if block.settings.heading != blank -%}<h5 class="ssf__heading">{{ block.settings.heading | escape }}</h5>{%- endif -%}
               {%- case block.type -%}
                 {%- when 'links' -%}
@@ -392,23 +392,24 @@
               {%- endcase -%}
             </div>
           {%- endfor -%}
-        </div>
 
-        {%- if s.show_newsletter -%}
-          <div class="ssf__news">
-            {%- if s.newsletter_heading != blank -%}<h5 class="ssf__heading">{{ s.newsletter_heading | escape }}</h5>{%- endif -%}
-            {%- if s.newsletter_text != blank -%}<div class="ssf__news-text" style="margin:0 auto 12px">{{ s.newsletter_text }}</div>{%- endif -%}
-            {%- form 'customer', id: 'SsFooterNews-stage-{{ section.id }}', class: 'ssf__form' -%}
-              <input type="hidden" name="contact[tags]" value="newsletter">
-              <div class="ssf__field">
-                <input class="ssf__input" type="email" name="contact[email]" value="{{ form.email }}" aria-label="{{ 'newsletter.label' | t }}" placeholder="{{ 'newsletter.label' | t }}" required>
-                <button class="ssf__btn ssf__btn--accent" type="submit" name="commit">{{ s.newsletter_button | default: 'Subscribe' | escape }}</button>
-              </div>
-              {%- if form.errors -%}<p class="ssf__msg ssf__msg--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
-              {%- if form.posted_successfully? -%}<p class="ssf__msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
-            {%- endform -%}
-          </div>
-        {%- endif -%}
+          {%- if s.show_newsletter -%}
+            <div class="ssf__news ssf__col ssf__col--news">
+              {%- if s.newsletter_heading != blank -%}<h5 class="ssf__heading">{{ s.newsletter_heading | escape }}</h5>{%- endif -%}
+              {%- if s.newsletter_text != blank -%}<div class="ssf__news-text">{{ s.newsletter_text }}</div>{%- endif -%}
+              {%- form 'customer', id: 'SsFooterNews-stage-{{ section.id }}', class: 'ssf__form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="ssf__field">
+                  <input class="ssf__input" type="email" name="contact[email]" value="{{ form.email }}" aria-label="{{ 'newsletter.label' | t }}" placeholder="{{ 'newsletter.label' | t }}" required>
+                  <button class="ssf__btn ssf__btn--accent" type="submit" name="commit">{{ s.newsletter_button | default: 'Subscribe' | escape }}</button>
+                </div>
+                {%- if form.errors -%}<p class="ssf__msg ssf__msg--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+                {%- if form.posted_successfully? -%}<p class="ssf__msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+              {%- endform -%}
+              {%- if s.newsletter_note != blank -%}<p class="ssf__note">{{ s.newsletter_note | escape }}</p>{%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
 
       {%- when 'rail', 'ribbon', 'dock', 'stacks', 'lantern' -%}
         {% render 'ss-footer-extra', section: section, variant: variant %}

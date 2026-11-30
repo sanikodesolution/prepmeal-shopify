@@ -727,26 +727,46 @@ button.ssf__btn--accent:hover {
 
 .ssf--stage .ssf__cols {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
   margin: 0 auto 8px;
-  max-width: 920px;
+  max-width: 1100px;
   text-align: left;
   padding: 28px 0;
   border-block: 1px solid var(--ssf-line);
+  align-items: start;
+}
+
+.ssf--stage .ssf__cols--with-news {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+}
+
+.ssf--stage .ssf__col--news {
+  min-width: 0;
 }
 
 .ssf--stage .ssf__news {
-  max-width: 520px;
-  margin: 28px auto 0;
+  max-width: none;
+  margin: 0;
+  text-align: left;
 }
 
 .ssf--stage .ssf__news .ssf__heading {
-  text-align: center;
+  text-align: left;
+}
+
+.ssf--stage .ssf__news-text {
+  margin: 0 0 12px;
 }
 
 .ssf--stage .ssf__field {
-  justify-content: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.ssf--stage .ssf__field .ssf__input {
+  flex: 1 1 160px;
+  min-width: 0;
 }
 
 .ssf--stage .ssf__bottom {
@@ -754,10 +774,31 @@ button.ssf__btn--accent:hover {
   text-align: center;
 }
 
+@media (max-width: 989px) {
+  .ssf--stage .ssf__cols,
+  .ssf--stage .ssf__cols--with-news {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ssf--stage .ssf__col--news {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 749px) {
-  .ssf--stage .ssf__cols {
+  .ssf--stage .ssf__cols,
+  .ssf--stage .ssf__cols--with-news {
     grid-template-columns: 1fr;
     text-align: center;
+  }
+  .ssf--stage .ssf__col--news {
+    grid-column: auto;
+  }
+  .ssf--stage .ssf__news,
+  .ssf--stage .ssf__news .ssf__heading {
+    text-align: center;
+  }
+  .ssf--stage .ssf__field {
+    justify-content: center;
   }
   .ssf--stage .ssf__links,
   .ssf--stage .ssf__contact {
