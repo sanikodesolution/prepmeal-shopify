@@ -3980,6 +3980,7 @@
         "feature_rF4qFJ",
         "feature_E9cwwk"
       ],
+      "disabled": true,
       "name": "SS Feature #6 (Pill)",
       "settings": {
         "accent": "#f5a623",
@@ -4335,6 +4336,7 @@
         "feature_EU7Jxk",
         "feature_UQUTrD"
       ],
+      "disabled": true,
       "name": "SS Feature #7 (Band)",
       "settings": {
         "accent": "#f5a623",
@@ -4690,6 +4692,7 @@
         "feature_LU4DHc",
         "feature_VH7Rf9"
       ],
+      "disabled": true,
       "name": "SS Feature #8 (Arch)",
       "settings": {
         "accent": "#f5a623",
@@ -5045,6 +5048,7 @@
         "feature_fpBMdB",
         "feature_jfbTp9"
       ],
+      "disabled": true,
       "name": "SS Feature #9 (Star)",
       "settings": {
         "accent": "#f5a623",
