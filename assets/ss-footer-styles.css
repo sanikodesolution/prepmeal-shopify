@@ -1133,6 +1133,19 @@ button.ssf__btn--accent:hover {
   letter-spacing: 0.08em;
 }
 
+.ssf--stacks .ssf__news-text {
+  margin: 0 0 20px;
+}
+
+.ssf--stacks .ssf__news-text p:last-child {
+  margin-bottom: 0;
+}
+
+.ssf--stacks .ssf__news-text + .ssf__form,
+.ssf--stacks .ssf__heading + .ssf__form {
+  margin-top: 20px;
+}
+
 @media (max-width: 989px) {
   .ssf--stacks .ssf__stacks-head {
     grid-template-columns: 1fr;
