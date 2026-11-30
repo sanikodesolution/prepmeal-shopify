@@ -108,6 +108,7 @@
         >
           <span>
             {{- s.subheading | escape -}}
+            {%- if s.subheading != blank and s.subheading_accent != blank %} {% endif -%}
             {%- if s.subheading_accent != blank -%}
               <em>{{ s.subheading_accent | escape }}</em>
             {%- endif -%}
