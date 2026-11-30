@@ -15,10 +15,14 @@
       <div class="ssf__rail-bar" aria-hidden="true"></div>
       <div class="ssf__rail-body">
         <div class="ssf__rail-top">
-          <div class="ssf__brand">{% render 'ss-footer-parts', section: section, part: 'brand' %}</div>
-          <div class="ssf__rail-cta">{% render 'ss-footer-parts', section: section, part: 'cta' %}</div>
+          <div class="ssf__brand">
+            {% render 'ss-footer-parts', section: section, part: 'brand' %}
+          </div>
+          <div class="ssf__rail-cta">
+            {% render 'ss-footer-parts', section: section, part: 'cta' %}
+          </div>
         </div>
-        <div class="ssf__rail-cols">
+        <div class="ssf__rail-cols{% if s.show_newsletter %} ssf__rail-cols--news{% endif %}">
           {% render 'ss-footer-parts', section: section, part: 'cols' %}
           {% render 'ss-footer-parts', section: section, part: 'news', form_id: news_id %}
         </div>

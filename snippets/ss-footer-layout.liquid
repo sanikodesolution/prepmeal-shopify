@@ -411,8 +411,16 @@
           {%- endif -%}
         </div>
 
-      {%- when 'rail', 'ribbon', 'dock', 'stacks', 'lantern' -%}
-        {% render 'ss-footer-extra', section: section, variant: variant %}
+      {%- when 'rail' -%}
+        {% render 'ss-footer-extra', section: section, variant: 'rail' %}
+      {%- when 'ribbon' -%}
+        {% render 'ss-footer-extra', section: section, variant: 'ribbon' %}
+      {%- when 'dock' -%}
+        {% render 'ss-footer-extra', section: section, variant: 'dock' %}
+      {%- when 'stacks' -%}
+        {% render 'ss-footer-extra', section: section, variant: 'stacks' %}
+      {%- when 'lantern' -%}
+        {% render 'ss-footer-extra', section: section, variant: 'lantern' %}
     {%- endcase -%}
 
     {%- unless variant == 'split' -%}
