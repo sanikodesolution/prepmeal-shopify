@@ -304,7 +304,7 @@ button.ssf__btn--accent:hover {
   gap: 16px 24px;
   margin-top: 36px;
   padding-top: 22px;
-  border-top: 1px solid var(--ssf-line);
+  border-top: 0;
 }
 
 .ssf__copy {
@@ -642,7 +642,7 @@ button.ssf__btn--accent:hover {
 }
 
 .ssf--bento .ssf__bottom {
-  border-top-color: color-mix(in srgb, var(--ssf-ink) 18%, transparent);
+  border-top: 0;
 }
 
 .ssf--bento .ssf__top {
