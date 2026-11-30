@@ -11,6 +11,8 @@
   color: var(--ssf-soft);
   background: var(--ssf-bg);
   overflow: hidden;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .ssf a {
@@ -117,10 +119,10 @@
 }
 
 .ssf__contact-label {
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: 14px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
 .ssf__contact a,
@@ -267,10 +269,17 @@ button.ssf__btn--accent:hover {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ssf-accent) 35%, transparent);
 }
 
+.ssf__note,
+.ssf__copy,
+.ssf__policies,
+.ssf__policies a {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .ssf__note {
   margin: 0;
-  font-size: 0.85em;
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
 .ssf__msg {
@@ -426,9 +435,9 @@ button.ssf__btn--accent:hover {
   overflow: hidden;
   border-block: 1px solid var(--ssf-line);
   color: color-mix(in srgb, var(--ssf-accent) 85%, #fff);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-size: 0.72rem;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -684,9 +693,9 @@ button.ssf__btn--accent:hover {
   border-radius: 999px;
   background: color-mix(in srgb, var(--ssf-accent) 14%, transparent);
   color: var(--ssf-accent);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-size: 0.72rem;
+  font-size: 14px;
 }
 
 .ssf--stage .ssf__tag-dot {
@@ -858,11 +867,11 @@ button.ssf__btn--accent:hover {
 
 .ssf--ribbon .ssf__ribbon-kicker {
   margin: 0 0 8px;
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-size: 14px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 700;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .ssf--ribbon .ssf__cta-text {
