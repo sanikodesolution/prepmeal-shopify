@@ -1,6 +1,6 @@
 {%- comment -%}
-  Shared markup for SS Footer #2–#5.
-  Accepts: section, variant (market|split|bento|stage)
+  Shared markup for SS Footer #2–#10.
+  Accepts: section, variant (market|split|bento|stage|rail|ribbon|dock|stacks|lantern)
 {%- endcomment -%}
 {{ 'ss-footer-styles.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -409,6 +409,9 @@
             {%- endform -%}
           </div>
         {%- endif -%}
+
+      {%- when 'rail', 'ribbon', 'dock', 'stacks', 'lantern' -%}
+        {% render 'ss-footer-extra', section: section, variant: variant %}
     {%- endcase -%}
 
     {%- unless variant == 'split' -%}

@@ -1,0 +1,92 @@
+{%- comment -%}
+  SS Footer #6–#10 layouts.
+  Accepts: section, variant (rail|ribbon|dock|stacks|lantern)
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign phone_digits = s.cta_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+  assign news_id = 'SsFooterNews-' | append: variant | append: '-' | append: section.id
+-%}
+
+{%- case variant -%}
+
+  {%- when 'rail' -%}
+    <div class="ssf__rail">
+      <div class="ssf__rail-bar" aria-hidden="true"></div>
+      <div class="ssf__rail-body">
+        <div class="ssf__rail-top">
+          <div class="ssf__brand">{% render 'ss-footer-parts', section: section, part: 'brand' %}</div>
+          <div class="ssf__rail-cta">{% render 'ss-footer-parts', section: section, part: 'cta' %}</div>
+        </div>
+        <div class="ssf__rail-cols">
+          {% render 'ss-footer-parts', section: section, part: 'cols' %}
+          {% render 'ss-footer-parts', section: section, part: 'news', form_id: news_id %}
+        </div>
+      </div>
+    </div>
+
+  {%- when 'ribbon' -%}
+    {%- if s.cta_heading != blank or s.cta_button_label != blank -%}
+      <div class="ssf__ribbon">
+        <div class="ssf__ribbon-inner">
+          <div>
+            {%- if s.watermark != blank -%}<p class="ssf__ribbon-kicker">{{ s.watermark | escape }}</p>{%- endif -%}
+            {%- if s.cta_heading != blank -%}<h2 class="ssf__cta-title">{{ s.cta_heading | escape }}</h2>{%- endif -%}
+            {%- if s.cta_text != blank -%}<div class="ssf__cta-text">{{ s.cta_text }}</div>{%- endif -%}
+          </div>
+          <div class="ssf__actions">
+            {%- if s.cta_button_label != blank -%}
+              <a class="ssf__btn" href="{{ s.cta_button_link | default: routes.all_products_collection_url }}">{{ s.cta_button_label | escape }}</a>
+            {%- endif -%}
+            {%- if s.cta_phone != blank -%}
+              <a class="ssf__btn ssf__btn--ghost" href="tel:{{ phone_digits }}">{{ s.cta_phone | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="ssf__ribbon-grid">
+      <div class="ssf__brand">{% render 'ss-footer-parts', section: section, part: 'brand' %}</div>
+      {% render 'ss-footer-parts', section: section, part: 'cols' %}
+      {% render 'ss-footer-parts', section: section, part: 'news', form_id: news_id %}
+    </div>
+
+  {%- when 'dock' -%}
+    <div class="ssf__dock">
+      <div class="ssf__dock-card">
+        <div class="ssf__dock-brand">{% render 'ss-footer-parts', section: section, part: 'brand' %}</div>
+        <div class="ssf__dock-cta">{% render 'ss-footer-parts', section: section, part: 'cta' %}</div>
+        {% render 'ss-footer-parts', section: section, part: 'news', form_id: news_id %}
+      </div>
+      <div class="ssf__dock-links">
+        {% render 'ss-footer-parts', section: section, part: 'cols' %}
+      </div>
+    </div>
+
+  {%- when 'stacks' -%}
+    <div class="ssf__stacks-head">
+      <div class="ssf__brand">{% render 'ss-footer-parts', section: section, part: 'brand' %}</div>
+      <div class="ssf__stacks-cta">{% render 'ss-footer-parts', section: section, part: 'cta' %}</div>
+    </div>
+    <div class="ssf__stacks">
+      {% render 'ss-footer-parts', section: section, part: 'cols' %}
+      {% render 'ss-footer-parts', section: section, part: 'news', form_id: news_id %}
+    </div>
+
+  {%- when 'lantern' -%}
+    <div class="ssf__lantern">
+      <div class="ssf__lantern-glow" aria-hidden="true"></div>
+      <div class="ssf__lantern-left">
+        {% render 'ss-footer-parts', section: section, part: 'brand' %}
+        <div class="ssf__lantern-cta">{% render 'ss-footer-parts', section: section, part: 'cta' %}</div>
+      </div>
+      <div class="ssf__lantern-right">
+        <div class="ssf__lantern-panels">
+          {% render 'ss-footer-parts', section: section, part: 'cols' %}
+        </div>
+        <div class="ssf__lantern-news">
+          {% render 'ss-footer-parts', section: section, part: 'news', form_id: news_id %}
+        </div>
+      </div>
+    </div>
+{%- endcase -%}

@@ -1,0 +1,106 @@
+{%- comment -%}
+  Shared footer parts. Accepts: section, part (brand|cols|news|cta), form_id
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign logo = s.logo | default: settings.logo
+  assign logo_sizes = s.logo_width | append: 'px'
+  assign social_keys = 'facebook,instagram,youtube,tiktok,twitter,pinterest,snapchat,tumblr,vimeo' | split: ','
+  assign social_count = 0
+  for key in social_keys
+    assign setting_key = 'social_' | append: key | append: '_link'
+    if settings[setting_key] != blank
+      assign social_count = social_count | plus: 1
+    endif
+  endfor
+  assign phone_digits = s.cta_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+-%}
+
+{%- case part -%}
+  {%- when 'brand' -%}
+    <a href="{{ routes.root_url }}" class="ssf__logo">
+      {%- if logo != blank -%}
+        {{ logo | image_url: width: 520 | image_tag: widths: '160, 260, 390, 520', sizes: logo_sizes, alt: shop.name, loading: 'lazy' }}
+      {%- else -%}
+        <span class="ssf__wordmark">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+    {%- if s.about != blank -%}<div class="ssf__about">{{ s.about }}</div>{%- endif -%}
+    {%- if s.show_social and social_count > 0 -%}
+      <ul class="ssf__social" role="list">
+        {%- for key in social_keys -%}
+          {%- assign setting_key = 'social_' | append: key | append: '_link' -%}
+          {%- if settings[setting_key] != blank -%}
+            {%- assign icon_file = 'icon-' | append: key | append: '.svg' -%}
+            <li><a href="{{ settings[setting_key] }}" target="_blank" rel="noopener" aria-label="{{ key | capitalize }}">{{ icon_file | inline_asset_content }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+  {%- when 'cta' -%}
+    {%- if s.cta_heading != blank -%}<h2 class="ssf__cta-title">{{ s.cta_heading | escape }}</h2>{%- endif -%}
+    {%- if s.cta_text != blank -%}<div class="ssf__cta-text">{{ s.cta_text }}</div>{%- endif -%}
+    <div class="ssf__actions">
+      {%- if s.cta_button_label != blank -%}
+        <a class="ssf__btn ssf__btn--accent" href="{{ s.cta_button_link | default: routes.all_products_collection_url }}">{{ s.cta_button_label | escape }}</a>
+      {%- endif -%}
+      {%- if s.cta_phone != blank -%}
+        <a class="ssf__btn ssf__btn--ghost" href="tel:{{ phone_digits }}">{{ s.cta_phone | escape }}</a>
+      {%- endif -%}
+    </div>
+
+  {%- when 'cols' -%}
+    {%- for block in section.blocks -%}
+      <div class="ssf__col" {{ block.shopify_attributes }}>
+        {%- if block.settings.heading != blank -%}<h5 class="ssf__heading">{{ block.settings.heading | escape }}</h5>{%- endif -%}
+        {%- case block.type -%}
+          {%- when 'links' -%}
+            <ul class="ssf__links" role="list">
+              {%- for i in (1..6) -%}
+                {%- assign label_key = 'label_' | append: i -%}
+                {%- assign url_key = 'link_' | append: i -%}
+                {%- if block.settings[label_key] != blank -%}
+                  <li><a class="ssf__link" href="{{ block.settings[url_key] | default: '#' }}">{{ block.settings[label_key] | escape }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- when 'menu' -%}
+            {%- assign menu = linklists[block.settings.menu] -%}
+            {%- if menu.links.size > 0 -%}
+              <ul class="ssf__links" role="list">
+                {%- for link in menu.links -%}<li><a class="ssf__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            {%- endif -%}
+          {%- when 'contact' -%}
+            <ul class="ssf__contact" role="list">
+              {%- if block.settings.phone != blank -%}
+                {%- assign bp = block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' -%}
+                <li><span class="ssf__contact-label">Phone</span><a class="ssf__link" href="tel:{{ bp }}">{{ block.settings.phone | escape }}</a></li>
+              {%- endif -%}
+              {%- if block.settings.email != blank -%}<li><span class="ssf__contact-label">Email</span><a class="ssf__link" href="mailto:{{ block.settings.email | escape }}">{{ block.settings.email | escape }}</a></li>{%- endif -%}
+              {%- if block.settings.area != blank -%}<li><span class="ssf__contact-label">Area</span><span>{{ block.settings.area | escape | newline_to_br }}</span></li>{%- endif -%}
+              {%- if block.settings.hours != blank -%}<li><span class="ssf__contact-label">Hours</span><span>{{ block.settings.hours | escape | newline_to_br }}</span></li>{%- endif -%}
+            </ul>
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+
+  {%- when 'news' -%}
+    {%- if s.show_newsletter -%}
+      <div class="ssf__news">
+        {%- if s.newsletter_heading != blank -%}<h5 class="ssf__heading">{{ s.newsletter_heading | escape }}</h5>{%- endif -%}
+        {%- if s.newsletter_text != blank -%}<div class="ssf__news-text">{{ s.newsletter_text }}</div>{%- endif -%}
+        {%- form 'customer', id: form_id, class: 'ssf__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="ssf__field">
+            <input class="ssf__input" type="email" name="contact[email]" value="{{ form.email }}" aria-label="{{ 'newsletter.label' | t }}" placeholder="{{ 'newsletter.label' | t }}" required>
+            <button class="ssf__btn ssf__btn--accent" type="submit" name="commit">{{ s.newsletter_button | default: 'Subscribe' | escape }}</button>
+          </div>
+          {%- if form.errors -%}<p class="ssf__msg ssf__msg--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+          {%- if form.posted_successfully? -%}<p class="ssf__msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+        {%- endform -%}
+        {%- if s.newsletter_note != blank -%}<p class="ssf__note">{{ s.newsletter_note | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+{%- endcase -%}
