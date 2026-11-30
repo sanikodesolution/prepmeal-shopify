@@ -842,6 +842,7 @@
         "feature_JPwpe3",
         "feature_yGbgBz"
       ],
+      "disabled": true,
       "name": "SS Feature #2",
       "settings": {
         "feature_row": 4,
@@ -1194,6 +1195,7 @@
         "feature_Ch9WQM",
         "feature_PAze7B"
       ],
+      "disabled": true,
       "name": "SS Feature #3",
       "settings": {
         "accent": "#e4572e",
@@ -1550,6 +1552,7 @@
         "feature_mr8Nqz",
         "feature_MMPdR3"
       ],
+      "disabled": true,
       "name": "SS Feature #4",
       "settings": {
         "feature_row": 4,
@@ -1902,6 +1905,7 @@
         "feature_QGJBBz",
         "feature_PpfLdm"
       ],
+      "disabled": true,
       "name": "SS Feature #5",
       "settings": {
         "feature_row": 4,
